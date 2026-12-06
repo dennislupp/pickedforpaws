@@ -1,6 +1,6 @@
 """Static site generator for Picked for Paws. Run: python3 build.py  -> writes ./site/"""
 import html, json, os, re, shutil, urllib.parse, datetime
-from data import P, CATS, NEEDS, AISLES, SITE, DOMAIN, TAG, LAUNCH
+from data import P, CATS, NEEDS, AISLES, SITE, DOMAIN, TAG, LAUNCH, GOATCOUNTER, NEWSLETTER
 import pins
 import photos
 
@@ -137,7 +137,27 @@ GUIDES = [
    ("Don't skip teeth", "Dental disease is common in older dogs. Brushing and checkups matter more with age."),
    ("Watch for changes", "Stiffness, drinking more, or confusion are worth mentioning at the next visit.")],
   ["furhaven-orthopedic-dog-bed","big-barker-orthopedic-bed","nutramax-cosequin-ds","snuffle-mat","virbac-c-e-t-enzymatic-toothpaste","nina-ottosson-dog-brick"]),
+ ("holiday-gifts-for-dogs", "Holiday gifts for dogs they'll actually use", "dog",
+  "Skip the novelty plush that's in pieces by noon. These are the gifts dogs keep coming back to, from stocking stuffers to the big one.",
+  [("Get the size right", "Most toys come in sizes. Pick by your dog's weight and jaw, and go one size up for big chewers. A toy that fits behind the back teeth is a choking risk."),
+   ("Match the gift to the dog", "Chewers want dense rubber or nylon. Thinkers want a puzzle. Fetch fans want a better ball. Couch dogs want a better bed."),
+   ("Treats in moderation", "A holiday bag of treats is a great stocking stuffer. Keep extras to about a tenth of daily calories, and keep people food like chocolate, grapes and xylitol out of reach."),
+   ("Stocking stuffers under $15", "A KONG, a Chuckit ball, a lick mat or a bag of single-ingredient treats all land well and don't break the budget."),
+   ("Gifts for the dog's person", "A pet camera, a GPS tracker or a no-pull harness makes life easier for the human too."),
+   ("Order early", "Check the delivery date on Amazon before you buy so it arrives in time.")],
+  ["kong-classic","chuckit-ultra-ball","lickimat-classic","stewart-freeze-dried-liver","outward-hound-hide-a-squirrel","nina-ottosson-dog-tornado","benebone-wishbone","multipet-lamb-chop","zippypaws-skinny-peltz","ruffwear-front-range-harness","furbo-dog-camera","big-barker-orthopedic-bed"]),
+ ("holiday-gifts-for-cats", "Holiday gifts for cats (that beat the box they came in)", "cat",
+  "Cats are hard to shop for. These are the toys, treats and comfort upgrades that most cats actually use.",
+  [("Pick toys that move like prey", "Wand toys and hidden-motion toys tap into hunting. Most cats ignore toys that just sit there."),
+   ("Catnip isn't for every cat", "About a third of cats don't react to it. If yours doesn't, choose a wand or track toy instead."),
+   ("Give them somewhere to be", "A scratcher lounge, a window perch or a cat tree is a gift they'll use every day."),
+   ("Treats as stocking stuffers", "Lickable treats and single-ingredient freeze-dried bites are easy wins. Go easy on portions."),
+   ("Safety with strings and ribbon", "Put wand toys away after play and keep gift ribbon off the floor. Swallowed string is an emergency."),
+   ("Order early", "Check the delivery date on Amazon before you buy so it arrives in time.")],
+  ["da-bird-wand-toy","yeowww-catnip-banana","kong-kickeroo","inaba-churu","purebites-freeze-dried-chicken","petstages-tower-of-tracks","bergan-turbo-scratcher","smartykat-hot-pursuit","petfusion-scratcher-lounge","catit-flower-fountain","cat-window-perch","doc-phoebe-indoor-hunting-feeder"]),
 ]
+HOLIDAY_ON = datetime.date.today() <= datetime.date(datetime.date.today().year, 12, 25) and datetime.date.today().month >= 11
+HOLIDAY_GUIDES = {"dog": "g/holiday-gifts-for-dogs.html", "cat": "g/holiday-gifts-for-cats.html"}
 
 ICON = {
  "toys": ('#ffe1d9', '#e5482b', '<circle cx="16" cy="16" r="11" fill="currentColor"/><path d="M6 12 Q16 18 26 12 M6 20 Q16 14 26 20" stroke="#fff" stroke-width="2" fill="none"/>'),
@@ -170,6 +190,13 @@ def card(p, r):
 
 def shelf(items, r): return '<div class="shelf">' + "".join(card(p, r) for p in items) + "</div>"
 
+ANALYTICS = f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>' if GOATCOUNTER else ""
+# counts clicks on Amazon buttons as events like "amazon/kong-classic" (no personal data)
+CLICKS = """<script>document.addEventListener("click",e=>{const a=e.target.closest("a.buy");if(!a||!window.goatcounter||!goatcounter.count)return;const h=a.closest("article,section");const t=h&&h.querySelector("h1,h3");goatcounter.count({path:"amazon"+location.pathname.replace(/\\.html$/,""),title:"Amazon click: "+(t?t.textContent.trim():location.pathname),event:true})})</script>""" if GOATCOUNTER else ""
+SIGNUP = f'''<section class="band signup" id="signup"><div class="wrap"><div><h2>Get the good picks by email</h2><p>One short email when we add something worth buying or a deal is actually good. No spam, unsubscribe anytime.</p></div>
+<form action="https://buttondown.com/api/emails/embed-subscribe/{NEWSLETTER}" method="post" target="_blank"><label for="nl-email" class="sr">Email address</label><input id="nl-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email"><input type="hidden" name="tag" value="site"><button type="submit">Subscribe</button></form>
+<p class="fine">By subscribing you agree to get emails from us. See our <a href="{{R}}privacy.html">privacy policy</a>.</p></div></section>''' if NEWSLETTER else ""
+
 def page(path, title, desc, body, crumbs=None, head_extra=""):
     depth = path.count("/")
     r = "../" * depth
@@ -192,7 +219,7 @@ def page(path, title, desc, body, crumbs=None, head_extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}style.css?v={CSSV}">
-{ld}{head_extra}
+{ld}{head_extra}{ANALYTICS}
 </head>
 <body>
 <div class="disc-top">We may earn a commission when you buy through our links, at no extra cost to you. <a href="{r}about.html">How this works</a></div>
@@ -201,11 +228,11 @@ def page(path, title, desc, body, crumbs=None, head_extra=""):
 <nav><a href="{r}dogs.html">Dogs</a><a href="{r}cats.html">Cats</a><a href="{r}index.html#aisles">Price aisles</a><a href="{r}guides.html">Guides</a><a href="{r}about.html">About</a></nav>
 </div></header>
 {body.replace("{R}", r)}
-<footer class="band" style="padding-block:24px"><div class="wrap">
+{SIGNUP.replace("{R}", r)}<footer class="band" style="padding-block:24px"><div class="wrap">
 <span><strong>{SITE}</strong>. Honest picks for dogs and cats. <a href="{r}about.html">About and disclosure</a> · <a href="{r}privacy.html">Privacy</a></span>
 <span>As an Amazon Associate I earn from qualifying purchases.</span>
 </div></footer>
-<script>{{const n=Date.now();for(const e of document.querySelectorAll(".live[data-ts]"))if(n-+e.dataset.ts>864e5)e.remove()}}</script>
+<script>{{const n=Date.now();for(const e of document.querySelectorAll(".live[data-ts]"))if(n-+e.dataset.ts>864e5)e.remove()}}</script>{CLICKS}
 </body>
 </html>
 '''
@@ -360,8 +387,9 @@ page("about.html", f"About and disclosure | {SITE}", f"How {SITE} picks products
 page("privacy.html", f"Privacy | {SITE}", f"{SITE} privacy policy.",
      header([("Home", "index.html"), ("Privacy", "privacy.html")], "Privacy", f"Last updated {TODAY}.")
      + f'''<section class="band"><div class="wrap article">
-<p>{SITE} does not ask you to create an account or collect your name, email or payment details.</p>
-<p>We may use privacy-friendly analytics to count page views. The finder on the home page remembers your last filters in your own browser only.</p>
+<p>{SITE} does not ask you to create an account or collect your name or payment details.</p>
+<p>We use GoatCounter, a privacy-friendly analytics service, to count page views and clicks on our Amazon buttons. It does not use cookies or collect personal information, and we can't identify you from it. The finder on the home page remembers your last filters in your own browser only.</p>
+<p>If you sign up for our email list, your email address is stored by our email provider, Buttondown, and used only to send you our emails. Every email has an unsubscribe link.</p>
 <p>When you click a link to Amazon, Amazon may set cookies to credit us for a sale. Amazon's own privacy notice covers what they collect.</p>
 </div></section>''')
 
@@ -370,6 +398,12 @@ page("404.html", f"Page not found | {SITE}", "Page not found.",
 PAGES.remove("404.html")
 
 # ---------------- home ----------------
+HOLIDAY_HTML = (f'''<section class="band holiday"><div class="wrap"><h2>Holiday gift guides</h2><div class="tiles">
+<a class="tile" href="{HOLIDAY_GUIDES['dog']}">Gifts for dogs<small>Stocking stuffers to the big one</small></a>
+<a class="tile" href="{HOLIDAY_GUIDES['cat']}">Gifts for cats<small>Toys and comfort they'll actually use</small></a>
+<a class="tile" href="{aisle_pages[("dog","25")][0]}">Dog gifts under $25<small>{len(aisle_pages[("dog","25")][1])} picks</small></a>
+<a class="tile" href="{aisle_pages[("cat","25")][0]}">Cat gifts under $25<small>{len(aisle_pages[("cat","25")][1])} picks</small></a>
+</div></div></section>''') if HOLIDAY_ON else ""
 finder_data = [[p["name"], p["pet"], p["cat"], p["needs"], p["aisle"], p["why"], p["heads"], buy_url(p), p["url"],
                 [p["live"].get("img"), p["live"].get("price_disp"), p["live"].get("list_disp"), p["live"].get("pct"), p["live"]["ts_ms"], p["live"]["asof"]] if p["live"] else None] for p in PRODS]
 home = f'''<section class="band hero"><div class="wrap">
@@ -377,7 +411,7 @@ home = f'''<section class="band hero"><div class="wrap">
 <p>Tell us who you're shopping for and what's going on. We'll show what we'd hand a friend, with a straight note on who each pick suits and when to skip it.</p></div>
 {photos.figure('index.html', PH, '') or PETS_SVG}
 </div></section>
-<section class="band" id="finder" style="padding-bottom:16px"><div class="wrap">
+{HOLIDAY_HTML}<section class="band" id="finder" style="padding-bottom:16px"><div class="wrap">
 <h2>Pet finder</h2>
 <div class="ctrl"><span>Shopping for</span><div class="chips" id="pet"></div><span>Looking for</span><div class="chips" id="cat"></div><span>Budget</span><div class="chips" id="bud"></div><span>Good if your pet is</span><div class="chips" id="sit"></div></div>
 <div class="search"><label for="q" style="position:absolute;left:-9999px">Search picks</label><input id="q" type="search" placeholder="Search, e.g. puzzle, joint, harness"><button class="ghost" id="reset" type="button">Reset</button><span class="count" id="count" aria-live="polite"></span></div>
@@ -465,6 +499,14 @@ for k, (b, items) in FEEDS.items():  # mix product pins with list pages: 2 produ
         mixed += ps[:2]; ps = ps[2:]
         mixed += xs[:1]; xs = xs[1:]
     FEEDS[k] = (b, mixed)
+if HOLIDAY_ON:
+    for pet, k in (("dog", "dogs"), ("cat", "cats")):
+        b, items = FEEDS[k]
+        g = HOLIDAY_GUIDES[pet]; t = next(x[1] for x in GUIDES if f"g/{x[0]}.html" == g); lead = next(x[3] for x in GUIDES if f"g/{x[0]}.html" == g)
+        gift = [{"title": t, "desc": lead, "link": g, "img": pin_path(g), "kind": "x"}]
+        gift += [i for i in items if re.match(rf"{pet}-gifts-", i["link"])]
+        rest = [i for i in items if i not in gift]
+        FEEDS[k] = (b, rest[:4] + gift + rest[4:])  # the first 4 went out on launch day; keep them in place
 pins.write_feeds(OUT, DOMAIN, SITE, FEEDS, datetime.date.fromisoformat(LAUNCH))
 
 # ---------------- sitemap, robots, copy css ----------------
