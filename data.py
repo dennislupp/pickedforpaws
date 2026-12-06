@@ -11,7 +11,7 @@ LAUNCH = "2026-12-06"
 # GoatCounter site code for privacy-friendly visitor counts (no cookies). "" turns it off.
 GOATCOUNTER = "pickedforpaws"
 # Buttondown username for the email signup box. "" hides the box until the account exists.
-NEWSLETTER = ""
+NEWSLETTER = "pickedforpaws"
 
 CATS = {
     "toys": "Toys", "chews": "Chews", "treats": "Treats",
