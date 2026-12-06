@@ -8,6 +8,11 @@ TAG = "pickedforpaws-20"
 # Day the Pinterest feeds start releasing pins (4 per board per day). Set it to the day you connect Pinterest.
 LAUNCH = "2026-12-06"
 
+# GoatCounter site code for privacy-friendly visitor counts (no cookies). "" turns it off.
+GOATCOUNTER = "pickedforpaws"
+# Buttondown username for the email signup box. "" hides the box until the account exists.
+NEWSLETTER = ""
+
 CATS = {
     "toys": "Toys", "chews": "Chews", "treats": "Treats",
     "supplements": "Supplements", "gear": "Gear", "grooming": "Grooming",
