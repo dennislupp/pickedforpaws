@@ -6,7 +6,7 @@ SITE = "Picked for Paws"
 DOMAIN = "https://pickedforpaws.com"
 TAG = "pickedforpaws-20"
 # Day the Pinterest feeds start releasing pins (4 per board per day). Set it to the day you connect Pinterest.
-LAUNCH = "2026-12-07"
+LAUNCH = "2026-12-06"
 
 CATS = {
     "toys": "Toys", "chews": "Chews", "treats": "Treats",
