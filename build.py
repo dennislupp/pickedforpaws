@@ -6,6 +6,7 @@ import photos
 
 OUT = "site"
 TODAY = datetime.date.today().isoformat()
+CSSV = __import__("hashlib").md5(open("style.css", "rb").read()).hexdigest()[:8]  # changes when style.css changes, so browsers never keep an old copy
 E = html.escape
 AORDER = ["10", "25", "50", "100", "150"]
 
@@ -184,7 +185,7 @@ def page(path, title, desc, body, crumbs=None, head_extra=""):
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}style.css">
+<link rel="stylesheet" href="{r}style.css?v={CSSV}">
 {ld}{head_extra}
 </head>
 <body>
