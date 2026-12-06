@@ -36,7 +36,13 @@ for p in PRODS:
         x = d["price"]
         p["aisle"] = "10" if x < 10 else "25" if x < 25 else "50" if x < 50 else "100" if x < 100 else "150"
 
-def buy_url(p): return p["buy"] or amz(p["q"])
+# exact product pages: asins.json maps product slug -> Amazon ASIN (hand-checked; fetch_amazon.py reuses it)
+ASINS = json.load(open("asins.json")) if os.path.exists("asins.json") else {}
+def amz_dp(asin): return f"https://www.amazon.com/dp/{asin}?tag={TAG}"
+def buy_url(p):
+    if p["buy"]: return p["buy"]
+    if ASINS.get(p["slug"]): return amz_dp(ASINS[p["slug"]])
+    return amz(p["q"])
 
 def live_block(p, r, big=False):
     d = p["live"]
