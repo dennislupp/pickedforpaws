@@ -348,6 +348,7 @@ page("about.html", f"About and disclosure | {SITE}", f"How {SITE} picks products
 <h2>How this site makes money</h2><p>Links on {SITE} go to Amazon. If you buy something after clicking, we earn a small commission. It costs you nothing extra and doesn't change which products we recommend.</p>
 <p><strong>As an Amazon Associate I earn from qualifying purchases.</strong></p>
 <h2>Not veterinary advice</h2><p>Nothing on this site is veterinary advice. Check with your vet before starting a supplement, and call them if something seems off with your pet.</p>
+<p class="note">Pet photos courtesy of the photographers of Unsplash.</p>
 </div></section>''')
 
 page("privacy.html", f"Privacy | {SITE}", f"{SITE} privacy policy.",
