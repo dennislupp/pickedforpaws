@@ -1,0 +1,98 @@
+/* VOICE everyday and useful: an indie pet shop's staff-pick shelf, not a sales page
+   IDEA hand-written "staff pick" cards clipped to shelves, sorted into price aisles
+   PICTURE drawn dog and cat in the header band; the finder and the shelves are the working picture
+   COLOUR tennis-ball green band, deep kennel-green ink, coral collar accent, white cards
+   TYPE Fredoka (rounded, tag-like) + Nunito Sans
+   LAYOUT laptop: band with title + pets, finder, shelves; phone: stacked title, pets, controls, one column */
+:root{color-scheme:light dark;--bg:light-dark(#fbfdf4,#10170c);--ink:light-dark(#1b2a12,#eef5e2);--soft:light-dark(#4b5a3f,#b6c4a6);--ball:light-dark(#d4ef3c,#3b4a12);--ballink:light-dark(#1b2a12,#eef5e2);--card:light-dark(#ffffff,#18220f);--line:light-dark(#dfe6cf,#2c3a20);--coral:#e5482b;--chip:light-dark(#eef4dc,#1f2b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3vw,34px);font-weight:600;margin:0 0 14px}
+h3{font-size:20px;font-weight:600}
+a{color:inherit}
+p{max-width:68ch}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.disc-top{font-size:13px;background:var(--ink);color:var(--bg);text-align:center;padding:6px 16px}
+.nav{position:sticky;top:0;z-index:5;background:var(--ball);color:var(--ballink);border-bottom:2px solid color-mix(in srgb,var(--ballink) 12%,transparent)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px max(5vw,16px)}
+.logo{font:700 23px Fredoka,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo svg{width:30px;height:30px}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px 18px;font-weight:800}
+.nav nav a{text-decoration:none;padding:6px 0}
+.nav nav a:hover{text-decoration:underline}
+
+.hero{background:var(--ball);color:var(--ballink);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero p{font-size:17px;margin:14px 0 26px}
+.hero .pets{height:clamp(190px,24vw,280px);display:block;width:100%}
+.phead{background:var(--ball);color:var(--ballink)}
+.phead p{font-size:17px;margin:12px 0 0}
+.crumbs{font-size:14px;margin-bottom:12px;font-weight:600}
+.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero .pets{height:180px}}
+
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center}
+.ctrl>span{font-weight:800;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;color:inherit;border:2px solid var(--line);background:var(--chip);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center}
+.chip:hover{border-color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.search input{flex:1 1 240px;font:16px "Nunito Sans",sans-serif;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:46px}
+.ghost{font:inherit;color:inherit;background:none;border:0;font-weight:800;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
+.count{font-weight:800;color:var(--soft)}
+@media(max-width:600px){.ctrl{grid-template-columns:1fr;gap:6px}.ctrl>span{margin-top:8px}}
+
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card .top{display:flex;gap:14px;align-items:center}
+.ic{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center}
+.ic svg{width:32px;height:32px}
+.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.meta{font-size:13px;color:var(--soft);font-weight:600}
+.card p{margin:0;font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;background:var(--chip);border-radius:999px;padding:3px 10px;font-weight:600}
+.warn{font-size:14px;color:var(--soft);border-top:1px dashed var(--line);padding-top:8px}
+.buy{margin-top:auto;display:flex;justify-content:center;align-items:center;min-height:46px;border-radius:12px;background:var(--coral);color:#fff;font-weight:800;text-decoration:none;padding:0 18px}
+.buy:hover{filter:brightness(1.06)}
+.empty{grid-column:1/-1;text-align:center;padding:40px;border:2px dashed var(--line);border-radius:18px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;font-weight:700}
+.tile small{display:block;font-weight:600;color:var(--soft);font-size:13px}
+.tile:hover{border-color:var(--soft)}
+.aisles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.aisle{background:var(--ink);color:var(--bg);border-radius:16px;padding:18px;text-decoration:none;font:600 22px Fredoka,sans-serif}
+.aisle small{display:block;font:600 13px "Nunito Sans",sans-serif;opacity:.8;margin-top:4px}
+@media(max-width:760px){.aisles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.prod{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.prod .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.prod dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.prod dt{font-weight:800}.prod dd{margin:0}
+@media(max-width:760px){.prod{grid-template-columns:1fr}}
+.article{max-width:760px}
+.article li{margin-bottom:6px}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .tile{background:color-mix(in srgb,var(--bg) 8%,var(--ink));border-color:transparent;color:var(--bg)}
+.dark .tile small{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+footer{background:var(--ball);color:var(--ballink);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{font-weight:700}
+.note{font-size:13px;color:var(--soft)}
+.pic{position:relative;background:#fff;border-radius:14px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;margin:-4px -4px 4px}
+.pic img{max-width:88%;max-height:88%;object-fit:contain}
+.off{position:absolute;top:10px;left:10px;background:var(--coral);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:3px 10px}
+.price{font:700 24px Fredoka,sans-serif;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;white-space:nowrap}
+.price.big{font-size:32px}
+.was{font:600 14px "Nunito Sans",sans-serif;color:var(--soft)}
+.asof{font-size:12.5px;color:var(--soft)}

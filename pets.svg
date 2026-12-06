@@ -1,0 +1,39 @@
+<svg class="pets" viewBox="0 0 520 280" preserveAspectRatio="xMidYMax meet" aria-label="Drawing of a dog and a cat sitting together with a ball">
+    <ellipse cx="260" cy="272" rx="240" ry="14" fill="#1b2a12" opacity=".14"/>
+    <!-- dog -->
+    <g>
+      <path d="M120 270 C110 200 130 150 180 140 C235 130 262 175 258 270 Z" fill="#c9844a"/>
+      <path d="M200 140 C240 136 262 175 258 270 L226 270 C232 200 222 160 200 140Z" fill="#a8672f"/>
+      <ellipse cx="190" cy="232" rx="32" ry="38" fill="#f3d9b8"/>
+      <circle cx="180" cy="112" r="58" fill="#c9844a"/>
+      <path d="M135 82 C110 90 104 150 128 160 C142 150 146 112 140 86Z" fill="#7a4520"/>
+      <path d="M222 80 C248 86 256 146 234 158 C220 148 214 110 218 84Z" fill="#7a4520"/>
+      <ellipse cx="180" cy="138" rx="32" ry="24" fill="#f3d9b8"/>
+      <ellipse cx="180" cy="126" rx="11" ry="8" fill="#1b2a12"/>
+      <circle cx="160" cy="102" r="6.5" fill="#1b2a12"/><circle cx="200" cy="102" r="6.5" fill="#1b2a12"/>
+      <circle cx="162" cy="100" r="2" fill="#fff"/><circle cx="202" cy="100" r="2" fill="#fff"/>
+      <path d="M168 146 Q180 156 192 146" stroke="#1b2a12" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M176 150 Q180 168 186 150Z" fill="#ff8b9a"/>
+      <path d="M140 172 Q180 186 222 170 L222 182 Q180 198 140 184Z" fill="#e5482b"/>
+      <circle cx="181" cy="194" r="8" fill="#f2c230" stroke="#b98d10" stroke-width="2"/>
+      <ellipse cx="160" cy="268" rx="22" ry="10" fill="#a8672f"/><ellipse cx="220" cy="268" rx="22" ry="10" fill="#a8672f"/>
+    </g>
+    <!-- cat -->
+    <g>
+      <path d="M318 270 C310 200 330 160 370 156 C420 152 436 200 428 270Z" fill="#5d6470"/>
+      <path d="M392 156 C426 160 436 200 428 270 L402 270 C408 210 404 176 392 156Z" fill="#454b55"/>
+      <path d="M332 180 l60 -6 M328 204 l70 -4 M326 228 l74 -2" stroke="#454b55" stroke-width="8" stroke-linecap="round"/>
+      <path d="M428 250 C470 250 480 200 460 186" stroke="#5d6470" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M326 112 L330 60 L356 92Z" fill="#5d6470"/><path d="M418 112 L414 60 L388 92Z" fill="#5d6470"/>
+      <path d="M333 98 L334 74 L348 92Z" fill="#ff8b9a"/><path d="M411 98 L410 74 L396 92Z" fill="#ff8b9a"/>
+      <ellipse cx="372" cy="122" rx="52" ry="46" fill="#5d6470"/>
+      <ellipse cx="372" cy="140" rx="24" ry="17" fill="#e9e6e0"/>
+      <ellipse cx="353" cy="116" rx="7" ry="9" fill="#d4ef3c"/><ellipse cx="391" cy="116" rx="7" ry="9" fill="#d4ef3c"/>
+      <ellipse cx="353" cy="117" rx="2.4" ry="7" fill="#1b2a12"/><ellipse cx="391" cy="117" rx="2.4" ry="7" fill="#1b2a12"/>
+      <path d="M367 132 L377 132 L372 138Z" fill="#ff8b9a"/>
+      <path d="M332 134 L300 128 M332 140 L298 142 M412 134 L444 128 M412 140 L446 142" stroke="#e9e6e0" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="350" cy="268" rx="18" ry="9" fill="#454b55"/><ellipse cx="398" cy="268" rx="18" ry="9" fill="#454b55"/>
+    </g>
+    <!-- ball -->
+    <g class="ball"><circle cx="276" cy="250" r="20" fill="#d4ef3c" stroke="#1b2a12" stroke-width="2.5"/><path d="M258 240 Q276 252 294 240 M258 260 Q276 248 294 260" stroke="#fff" stroke-width="3" fill="none"/></g>
+  </svg>
