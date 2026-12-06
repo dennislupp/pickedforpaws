@@ -92,7 +92,7 @@ def icon(d, cat, cx, cy, r, col):
     else:  # guide: big paw
         paw(d, cx, cy + 4.15*r/14, r/14, col)
 
-def make_pin(path, title, kicker, lines, cat, footer="Honest picks at pickedforpaws.com"):
+def make_pin(path, title, kicker, lines, cat, footer="Honest picks at pickedforpaws.com", photo=None):
     bg, col = CATCOL.get(cat, CATCOL["guide"])
     im = Image.new("RGB", (W, H), CREAM)
     d = ImageDraw.Draw(im)
@@ -114,9 +114,20 @@ def make_pin(path, title, kicker, lines, cat, footer="Honest picks at pickedforp
     # picture block
     top = y + 30
     bot = 1150
-    d.rounded_rectangle([70, top, W - 70, bot], radius=48, fill=bg)
-    r = min((bot - top) * .34, 250)
-    icon(d, cat, W/2, (top + bot)/2, r, col)
+    if photo and os.path.exists(photo):  # real photo fills the picture box
+        ph = Image.open(photo).convert("RGB")
+        bw, bh = W - 140, bot - top
+        sc = max(bw / ph.width, bh / ph.height)
+        ph = ph.resize((int(ph.width * sc) + 1, int(ph.height * sc) + 1))
+        lx, ty = (ph.width - bw) // 2, (ph.height - bh) // 2
+        ph = ph.crop((lx, ty, lx + bw, ty + bh))
+        m = Image.new("L", (bw, bh), 0)
+        ImageDraw.Draw(m).rounded_rectangle([0, 0, bw - 1, bh - 1], radius=48, fill=255)
+        im.paste(ph, (70, top), m)
+    else:
+        d.rounded_rectangle([70, top, W - 70, bot], radius=48, fill=bg)
+        r = min((bot - top) * .34, 250)
+        icon(d, cat, W/2, (top + bot)/2, r, col)
     # supporting lines
     bf = font("DMSans.ttf", 34, "Medium")
     y = bot + 30
