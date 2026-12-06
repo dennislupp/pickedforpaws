@@ -103,3 +103,15 @@ footer a{font-weight:700}
 .ph figcaption a{color:inherit}
 .hero .ph{padding-bottom:clamp(24px,4vw,48px)}
 @media(max-width:700px){.phgrid{grid-template-columns:1fr}}
+
+/* holiday + email signup */
+.holiday{background:var(--chip);padding-block:clamp(20px,3vw,34px)}
+.holiday h2{margin-top:0}
+.signup .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:18px 32px;align-items:center;background:var(--chip);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px)}
+.signup h2{margin:0 0 6px}.signup p{margin:0}
+.signup form{display:flex;gap:10px;flex-wrap:wrap}
+.signup input[type=email]{flex:1 1 220px;font:16px "Nunito Sans",sans-serif;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:46px}
+.signup button{font:600 17px Fredoka,sans-serif;padding:10px 20px;border:0;border-radius:12px;background:var(--coral);color:#fff;cursor:pointer;min-height:46px}
+.signup .fine{grid-column:1/-1;font-size:13px;color:var(--soft)}
+.sr{position:absolute;left:-9999px}
+@media (max-width:760px){.signup .wrap{grid-template-columns:1fr}}
