@@ -177,6 +177,7 @@ def page(path, title, desc, body, crumbs=None, head_extra=""):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{canon}">
+<meta name="p:domain_verify" content="bf4309b3ad190ec47ce02514047a92e6"/>
 <meta property="og:image" content="{DOMAIN}/{pin_path(path)}"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
