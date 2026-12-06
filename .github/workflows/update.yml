@@ -1,0 +1,52 @@
+# Rebuilds Picked for Paws every hour and publishes it to GitHub Pages.
+# Live Amazon photos/prices switch on automatically once these repo secrets exist:
+#   AMZ_CLIENT_ID, AMZ_CLIENT_SECRET   (Settings > Secrets and variables > Actions)
+name: Update site
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image library (draws the Pinterest pins)
+        run: pip install pillow
+      - name: Pull live Amazon data (skips if no credentials yet)
+        env:
+          AMZ_CLIENT_ID: ${{ secrets.AMZ_CLIENT_ID }}
+          AMZ_CLIENT_SECRET: ${{ secrets.AMZ_CLIENT_SECRET }}
+        run: python fetch_amazon.py
+      - name: Save ASIN matches
+        run: |
+          if [ -f asins.json ] && [ -n "$(git status --porcelain asins.json)" ]; then
+            git config user.name "site-bot"; git config user.email "site-bot@users.noreply.github.com"
+            git add asins.json && git commit -m "Update ASIN matches" && git push
+          fi
+      - name: Build site
+        run: python build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
