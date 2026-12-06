@@ -86,8 +86,7 @@ def figure(path, have, r):
     if not key or key not in have:
         return ""
     img, pid, alt = PHOTOS[key]
-    return (f'<figure class="ph"><img src="{r}photos/{key}.jpg" alt="{alt}" width="1400" height="933">'
-            f'<figcaption>Photo: <a href="https://unsplash.com/photos/{pid}" rel="nofollow noopener" target="_blank">Unsplash</a></figcaption></figure>')
+    return f'<figure class="ph"><img src="{r}photos/{key}.jpg" alt="{alt}" width="1400" height="933"></figure>'
 
 
 def pin_file(path, have, out):
