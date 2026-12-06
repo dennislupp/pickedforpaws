@@ -2,6 +2,7 @@
 import html, json, os, re, shutil, urllib.parse, datetime
 from data import P, CATS, NEEDS, AISLES, SITE, DOMAIN, TAG, LAUNCH
 import pins
+import photos
 
 OUT = "site"
 TODAY = datetime.date.today().isoformat()
@@ -143,6 +144,7 @@ LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="20" r="7
 PETS_SVG = open("pets.svg").read()
 
 PAGES = []  # (path) for sitemap
+PH = photos.fetch(OUT)
 
 def pin_path(path): return "pins/" + slug(path.replace(".html", "")) + ".png"
 
@@ -209,6 +211,9 @@ def crumbs_html(c):
     return '<div class="crumbs">' + " › ".join(f'<a href="{{R}}{u}">{E(n)}</a>' for n, u in c[:-1]) + f" › {E(c[-1][0])}</div>"
 
 def header(c, h1, lead):
+    fig = photos.figure(c[-1][1], PH, "{R}")
+    if fig:
+        return f'<section class="band phead"><div class="wrap phgrid"><div>{crumbs_html(c)}<h1>{E(h1)}</h1><p>{E(lead)}</p></div>{fig}</div></section>'
     return f'<section class="band phead"><div class="wrap">{crumbs_html(c)}<h1>{E(h1)}</h1><p>{E(lead)}</p></div></section>'
 
 def related_links(links):
@@ -362,7 +367,7 @@ finder_data = [[p["name"], p["pet"], p["cat"], p["needs"], p["aisle"], p["why"],
 home = f'''<section class="band hero"><div class="wrap">
 <div style="padding-bottom:clamp(24px,4vw,48px)"><h1>The right toy, chew or supplement for your pet, picked in 30 seconds</h1>
 <p>Tell us who you're shopping for and what's going on. We'll show what we'd hand a friend, with a straight note on who each pick suits and when to skip it.</p></div>
-{PETS_SVG}
+{photos.figure('index.html', PH, '') or PETS_SVG}
 </div></section>
 <section class="band" id="finder" style="padding-bottom:16px"><div class="wrap">
 <h2>Pet finder</h2>
@@ -443,7 +448,7 @@ for path, t in [("index.html", "Honest picks for dogs and cats"), ("guides.html"
     PINS[path] = (t, "Picked for Paws", ["The right toy, chew or supplement, picked in 30 seconds."], "guide", None, None, None)
 for path, (t, k, ln, c, feed, rt, desc) in PINS.items():
     img = pin_path(path)
-    pins.make_pin(os.path.join(OUT, img), t, k, ln, c)
+    pins.make_pin(os.path.join(OUT, img), t, k, ln, c, photo=photos.pin_file(path, PH, OUT))
     if feed: FEEDS[feed][1].append({"title": rt, "desc": desc, "link": path, "img": img, "kind": "p" if path.startswith("p/") else "x"})
 for k, (b, items) in FEEDS.items():  # mix product pins with list pages: 2 products, then 1 list page
     ps = [i for i in items if i["kind"] == "p"]; xs = [i for i in items if i["kind"] != "p"]
