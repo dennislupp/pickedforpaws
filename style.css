@@ -96,3 +96,10 @@ footer a{font-weight:700}
 .price.big{font-size:32px}
 .was{font:600 14px "Nunito Sans",sans-serif;color:var(--soft)}
 .asof{font-size:12.5px;color:var(--soft)}
+.phgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.ph{margin:0}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:22px;box-shadow:8px 8px 0 color-mix(in srgb,var(--ballink) 18%,transparent)}
+.ph figcaption{font-size:12px;margin-top:8px;opacity:.75}
+.ph figcaption a{color:inherit}
+.hero .ph{padding-bottom:clamp(24px,4vw,48px)}
+@media(max-width:700px){.phgrid{grid-template-columns:1fr}}
