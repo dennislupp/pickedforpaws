@@ -39,6 +39,7 @@ ROUTES = [
     ("g/toys-for-power-chewers", "dog_chew"), ("g/pet-supplements-ask-your-vet", "both"),
     ("g/indoor-cat-enrichment", "cat_window"), ("g/new-puppy-checklist", "puppy"),
     ("g/calming-an-anxious-dog", "dog_rest"), ("g/senior-dog-comfort", "senior_dog"),
+    ("g/holiday-gifts-for-dogs", "dog_gifts"), ("g/holiday-gifts-for-cats", "cat_gifts"),
     ("dogs.html", "dogs"), ("cats.html", "cats"),
     ("dog-toys", "dog_play"), ("dog-chews", "dog_chew"), ("dog-treats", "dog_treat"),
     ("dog-supplements", "senior_dog"), ("dog-gear", "dog_walk"), ("dog-grooming", "dog_groom"), ("dog-gifts", "dog_gifts"),
